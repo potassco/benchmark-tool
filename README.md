@@ -48,6 +48,7 @@ $ btool -h
 Supported subcommands in order of use:
 
 - `init` Prepare the benchmark environment
+- `check` Validate runscript and resources before generation
 - `gen` Generate scripts from runscript
 - `run-dist` Run distributed jobs
 - `verify` Check for runlim errors and re-run failed instances
