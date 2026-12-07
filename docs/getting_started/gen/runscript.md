@@ -243,9 +243,8 @@ headroom for memory growth between runlim checks. It does not change runlim's li
 that runlim terminates the solver before SLURM does. In such cases the runlim sampling rate and
 kill delay can be adjusted in the [run templates][run template] using the `--sample-rate` and
 `--kill-delay` options.
-- `partition`: (Optional) Specifies the cluster partition name. The default is `kr`.
-Other values include `short` and `long`. If `short` is used, the walltime cannot exceed
-24 hours. Note that these values depend on your cluster configuration.
+- `partition`: (Optional) Sets the cluster partition. Defaults to `kr-def` when omitted.
+Available partitions and their walltime limits depend on your cluster.
 
 !!! info
     If you have many runs, `script_mode=multi` can cause issues with the cluster's

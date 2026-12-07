@@ -90,7 +90,7 @@ class TestParser(TestCase):
         self.assertEqual(dist_job.script_mode, "timeout")
         self.assertEqual(dist_job.walltime, 86399)  # = 23:59:59
         self.assertEqual(dist_job.cpt, 1)
-        self.assertEqual(dist_job.partition, "kr")  # default
+        self.assertEqual(dist_job.partition, "kr-def")  # default
         self.assertEqual(run.jobs["dist-part"].partition, "test")
 
         # projects

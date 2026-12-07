@@ -735,14 +735,14 @@ class DistJob(Job):
         script_mode (str):    Specifies the script generation mode.
         walltime (int):  The walltime for a distributed job.
         cpt (int):       Number of cpus per task for distributed jobs.
-        partition (str): Partition to be used in the clusters (kr by default).
+        partition (str): Cluster partition to use (kr-def by default).
         membuffer (int): Extra memory in MB reserved for distributed jobs (500 by default).
     """
 
     script_mode: str = field(compare=False)
     walltime: int = field(compare=False)
     cpt: int = field(compare=False)
-    partition: str = field(compare=False, default="kr")
+    partition: str = field(compare=False, default="kr-def")
     membuffer: int = field(compare=False, default=500)
 
     def to_xml(self, out: Any, indent: str) -> None:
