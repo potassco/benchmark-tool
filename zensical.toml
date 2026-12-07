@@ -83,6 +83,7 @@ nav = [
       "getting_started/workflow/index.md",
     ]},
     {"init" = ["getting_started/init/index.md"]},
+    {"check" = ["getting_started/check/index.md"]},
     {"gen" = [
       "getting_started/gen/index.md",
       {"Runscript" = "getting_started/gen/runscript.md"},
