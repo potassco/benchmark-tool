@@ -19,7 +19,7 @@ Afterwards you should see the following folders:
 
 - `programs/`: Place solver/tool executables here
 - `resultparsers/`: Place custom [resultparsers][resparser] here
-- `runscripts/`: Contains example [runscripts]
+- `runscripts/`: Contains example [runscripts][runscript]
 - `templates/`: Contains example script [templates]
 
 If you want to create a new [resultparser][resparser] or want to modify the provided one, you can use
@@ -77,7 +77,7 @@ file. By default only the time and timeout measures are displayed. Further measu
 btool conv -o <out.xlsx> <result.xml>
 ```
 
-[runscripts]: ../gen/runscript.md
+[runscript]: ../gen/runscript.md
 [templates]: ../gen/templates.md
 [dispatcher]: ../run_dist/index.md
 [verify]: ../verify/index.md
