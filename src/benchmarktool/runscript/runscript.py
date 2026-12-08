@@ -799,7 +799,7 @@ class Benchmark:
     that describe where to find particular instances.
 
     Attributes:
-        name (str):- The name of the benchmark set.
+        name (str): The name of the benchmark set.
         elements (list[Any]): A list of all benchmark elements.
         instances (dict[benchmark.Class, set[Benchmark.Instance]]): A list of all benchmark instances.
         initialized (bool): Whether the benchmark set is initialized or not.
