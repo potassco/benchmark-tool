@@ -19,7 +19,7 @@ Afterwards you should see the following folders:
 
 - `programs/`: Place solver/tool executables here
 - `resultparsers/`: Place custom [resultparsers][resparser] here
-- `runscripts/`: Contains example [runscripts]
+- `runscripts/`: Contains example [runscripts][runscript]
 - `templates/`: Contains example script [templates]
 
 If you want to create a new [resultparser][resparser] or want to modify the provided one, you can use
@@ -39,10 +39,10 @@ can be found inside the `programs/` folder as `clingo-latest`.
     When using `--single` avoid using pipes `|` in your scripts or make sure signals are properly
     propagated between processes. In general the use of pipes is strongly discouraged.
 
-Check that all files/folders referenced in the runscript exist. These are most likely your benchmark
-instances/encodings, templates and SUT. Also make sure, that the the `runlim` executable is inside the
-`programs/` folder and any [custom resultparser][resparser] is placed inside the `resultparsers/` folder.
-If everything is setup you can generate you benchmarks using the [gen] subcommand:
+Use [check](../check/index.md) to validate the runscript and its resources before generating jobs.
+With the default templates, place the `runlim` executable in `programs/` and any
+[custom resultparser][resparser] in `resultparsers/`. Once the check passes, generate the
+benchmark scripts using the [gen] subcommand:
 
 ```
 btool gen <runscript.xml>
@@ -77,7 +77,7 @@ file. By default only the time and timeout measures are displayed. Further measu
 btool conv -o <out.xlsx> <result.xml>
 ```
 
-[runscripts]: ../gen/runscript.md
+[runscript]: ../gen/runscript.md
 [templates]: ../gen/templates.md
 [dispatcher]: ../run_dist/index.md
 [verify]: ../verify/index.md

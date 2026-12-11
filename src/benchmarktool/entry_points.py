@@ -13,6 +13,7 @@ from textwrap import dedent
 from typing import Any
 
 from benchmarktool.result.parser import Parser as ResParser
+from benchmarktool.runscript.check import check_runscript
 from benchmarktool.runscript.parser import Parser as RunParser
 
 
@@ -169,6 +170,25 @@ def btool_eval(subparsers: "_SubParsersAction[ArgumentParser]") -> None:
         metavar="<n>",
     )
     eval_parser.set_defaults(func=run)
+
+
+def btool_check(subparsers: "_SubParsersAction[ArgumentParser]") -> None:
+    """
+    Register check subcommand.
+    """
+
+    def run(args: Any) -> None:
+        if not check_runscript(args.runscript):
+            sys.exit(1)
+
+    check_parser = subparsers.add_parser(
+        "check",
+        help="Validate a runscript before generating jobs",
+        description="Validate runscript and check resources.",
+        formatter_class=formatter,
+    )
+    check_parser.add_argument("runscript", type=str, help="Runscript file", metavar="<runscript.xml>")
+    check_parser.set_defaults(func=run)
 
 
 def btool_gen(subparsers: "_SubParsersAction[ArgumentParser]") -> None:
@@ -455,6 +475,7 @@ def get_parser() -> ArgumentParser:
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
+    btool_check(subparsers)
     btool_conv(subparsers)
     btool_eval(subparsers)
     btool_gen(subparsers)

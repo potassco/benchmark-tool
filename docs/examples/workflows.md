@@ -37,4 +37,3 @@ into the `./programs` folder.
 [install]: ../getting_started/index.md#installation
 [1]: https://potassco.org/clasp/
 [2]: https://github.com/arminbiere/runlim
-[3]: https://www.uni-potsdam.de/en/zim/angebote-loesungen/hpc

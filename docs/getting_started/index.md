@@ -40,12 +40,13 @@ btool -h
 
 Supported subcommands in order of use:
 
-- `init`: Prepare the benchmark environment
-- `gen`: Generate scripts from runscript
-- `run-dist`: Run distributed jobs
-- `verify`: Check for runlim errors
-- `eval`: Collect results
-- `conv`: Convert results to spreadsheet and more
+- [`init`][init]: Prepare the benchmark environment
+- [`check`][check]: Validate a runscript and its resources before generation
+- [`gen`][gen]: Generate scripts from runscript
+- [`run-dist`][run-dist]: Run distributed jobs
+- [`verify`][verify]: Check for runlim errors
+- [`eval`][eval]: Collect results
+- [`conv`][conv]: Convert results to spreadsheet and more
 
 
 Each subcommand has their own help page, which you can access using:
@@ -77,11 +78,13 @@ can be found in the [glossary].
     corresponding `.finished` files. The `gen` subcommand can then generate a
     new start script, which excludes valid jobs, by using the `-e` option.
 
-[btool]: https://github.com/potassco/benchmark-tool
 [runlim]: https://github.com/arminbiere/runlim
 [glossary]: ../reference/glossary.md
-[resultparsers]: ../reference/resultparser.md
-[runscripts]: ./gen/runscript.md
-[templates]: ./gen/templates.md
 [issue]: https://github.com/arminbiere/runlim/issues/8
-[results]: https://github.com/potassco/benchmark-tool/blob/master/verify_results.sh
+[init]: ./init/index.md
+[check]: ./check/index.md
+[gen]: ./gen/index.md
+[run-dist]: ./run_dist/index.md
+[verify]: ./verify/index.md
+[eval]: ./eval/index.md
+[conv]: ./conv/index.md

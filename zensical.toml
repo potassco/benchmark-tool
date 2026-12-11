@@ -72,7 +72,6 @@ extra_css = [
 extra_javascript = [
   "_custom/javascripts/mathjax.js",
   "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
-  "_custom/javascripts/tablesort.js",
 ]
 
 nav = [
@@ -83,6 +82,7 @@ nav = [
       "getting_started/workflow/index.md",
     ]},
     {"init" = ["getting_started/init/index.md"]},
+    {"check" = ["getting_started/check/index.md"]},
     {"gen" = [
       "getting_started/gen/index.md",
       {"Runscript" = "getting_started/gen/runscript.md"},
@@ -109,6 +109,7 @@ nav = [
         "reference/api/runscript/index.md",
         {"Classes" = "reference/api/runscript/runscript.md"},
         {"Parser" = "reference/api/runscript/parser.md"},
+        {"Checker" = "reference/api/runscript/checker.md"},
       ]},
       {"Resultparser Modules" = "reference/api/resultparser.md"},
       {"Result Components" = [
@@ -432,7 +433,7 @@ show_signature_annotations = true
 signature_crossrefs = true
 show_source = false
 show_root_toc_entry = false
-docstring_style = "sphinx"
+docstring_style = "google"
 show_root_heading = true
 show_root_full_path = false
 
