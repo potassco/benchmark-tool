@@ -13,6 +13,7 @@ from textwrap import dedent
 from typing import Any
 
 from benchmarktool.result.parser import Parser as ResParser
+from benchmarktool.result.verify import Finding, verify_results
 from benchmarktool.runscript.check import check_runscript
 from benchmarktool.runscript.parser import Parser as RunParser
 
@@ -402,59 +403,48 @@ def btool_verify(subparsers: Any) -> None:  # nocoverage
     """
     Register verify subcommand.
 
-    Checks benchmark results for runlim errors and re-runs such instances.
+    Checks benchmark result files for missing or erroneous output.
     """
 
-    def find_runlim_errors(folder: str) -> list[str]:
-        error_files = []
-        for root, _, files in os.walk(folder):
-            for file in files:
-                if file == "runsolver.watcher":
-                    watcher_path = os.path.join(root, file)
-                    if os.path.getsize(watcher_path) == 0:
-                        sys.stderr.write(f"*** WARNING: Empty watcher file: {watcher_path}\n")
-                        continue
-                    with open(watcher_path, encoding="utf-8") as f:
-                        if "runlim error" in f.read():
-                            error_files.append(watcher_path)
-                elif file == "runsolver.solver":
-                    solver_path = os.path.join(root, file)
-                    if os.path.getsize(solver_path) == 0:
-                        sys.stderr.write(f"*** WARNING: Empty solver file: {solver_path}\n")
-        return error_files
-
     def run(args: Any) -> None:
-        folder = args.folder
-        if not os.path.isdir(folder):
-            sys.stderr.write(f"*** ERROR: Folder '{folder}' not found.\n")
-            sys.exit(1)
-
-        if error_files := find_runlim_errors(folder):
-            for watcher_file in error_files:
-                finished_file = os.path.join(os.path.dirname(watcher_file), ".finished")
-                if os.path.isfile(finished_file):
+        report = verify_results(args.folder)
+        if args.prepare:
+            error_runs = {finding.run_path for finding in report.findings if finding.category == "errors"}
+            for run_path in sorted(error_runs):
+                finished_file = os.path.join(run_path, ".finished")
+                try:
                     os.remove(finished_file)
-                    print(f"Removed: {finished_file}")
+                except FileNotFoundError:
+                    print(f"Pending: {run_path}")
+                except OSError as exc:
+                    report.findings.append(Finding("scan error", finished_file, str(exc), run_path))
                 else:
-                    print(f"Pending: {os.path.dirname(finished_file)}")
+                    print(f"Removed: {finished_file}")
 
-        else:
-            print("No runlim errors found")
+        if report.findings:
+            for finding in report.findings:
+                sys.stderr.write(f"*** {finding.category.upper()}: {finding.path}: {finding.message}\n")
+            counts: dict[str, int] = {}
+            for finding in report.findings:
+                counts[finding.category] = counts.get(finding.category, 0) + 1
+            summary = ", ".join(f"{category}={counts[category]}" for category in sorted(counts))
+            print(f"Checked {report.runs_checked} run(s); found {len(report.findings)} issue(s): {summary}")
+            sys.exit(1)
+        print(f"Checked {report.runs_checked} run(s); no issues found.")
 
     parser = subparsers.add_parser(
         "verify",
-        help="Check for runlim errors",
+        help="Verify benchmark result logs",
         description=dedent(
             """\
-            Checks benchmark results in the given folder for runlim errors
-            and removes '.finished' files for affected instances.
-            Use 'btool gen -e <runscript.xml>' to re-generate new start scripts
-            which exclude finished/valid runs.
+            Checks benchmark result folders for missing or incomplete logs, timeouts,
+            out-of-memory results, solver/runlim errors, and non-empty .err files.
             """
         ),
         formatter_class=formatter,
     )
     parser.add_argument("folder", type=str, help="Folder containing the benchmark results", metavar="<folder>")
+    parser.add_argument("--prepare", action="store_true", help="Remove .finished markers from runs with errors")
     parser.set_defaults(func=run)
 
 
