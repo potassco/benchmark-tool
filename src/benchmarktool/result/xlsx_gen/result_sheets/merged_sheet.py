@@ -34,7 +34,7 @@ class MergedRunSheet(ResultSheet):
         Prepare the merged run sheet.
         """
         self.content[0] = None
-        self.content.loc[0] = "Merge criteria:"
+        self.content.loc[0, 0] = "Merge criteria:"
         # selection
         self.content.loc[1] = DataValidation(
             {
@@ -154,7 +154,7 @@ class MergedRunSheet(ResultSheet):
                 for row in range(2, self.result_offset):
                     if isinstance(self.content.at[row, column], dict):
                         # value just to signal non empty cell
-                        self.values.at[row, column] = self.content.at[row, column]["value"]
+                        self.values.loc[row, column] = self.content.at[row, column]["value"]
                         self.run_refs[row - 1] = {
                             "inst_start": self.content.at[row, column]["inst_start"],
                             "inst_end": self.content.at[row, column]["inst_end"],

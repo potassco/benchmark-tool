@@ -372,7 +372,7 @@ class SystemBlock:
             value (Any):     Value of the new cell.
         """
         if name not in self.columns:
-            self.content.at[1, name] = name
+            self.content.loc[1, name] = name
             # force correct dtype
             self.content[name] = self.content[name].astype(object)
             self.columns[name] = value_type

@@ -76,7 +76,7 @@ class ResultSheet(Sheet):
         for block in sorted(self.system_blocks.values()):
             self.content = self.content.join(block.content)
             self.content = self.content.set_axis(list(range(len(self.content.columns))), axis=1)
-            self.content.at[0, col] = block.gen_name(len(self.machines) > 1)
+            self.content.loc[0, col] = block.gen_name(len(self.machines) > 1)
             col += len(block.columns)
 
         self.col_offset = col
@@ -121,10 +121,10 @@ class ResultSheet(Sheet):
             block = SystemBlock(None, None)
             block.offset = col
             self.summary_refs[col_name] = {"col": col}
-            self.values.at[0, block.offset] = col_name
+            self.values.loc[0, block.offset] = col_name
             for measure in sorted(self.float_occur.keys()):
                 # if measure in self.float_occur:
-                self.values.at[1, col] = measure
+                self.values.loc[1, col] = measure
                 self._add_summary_formula(block, col_name, measure, self.float_occur, col)
                 self.summary_refs[col_name][measure] = (
                     col,
@@ -134,7 +134,7 @@ class ResultSheet(Sheet):
                 col += 1
             self.content = self.content.join(block.content)
             self.content = self.content.set_axis(list(range(len(self.content.columns))), axis=1)
-            self.content.at[0, block.offset] = col_name
+            self.content.loc[0, block.offset] = col_name
 
     # pylint: disable=too-many-positional-arguments
     def _add_summary_formula(
@@ -182,32 +182,32 @@ class ResultSheet(Sheet):
         """
         for offset, ref, min_ref, med_ref, max_ref in summaries:
             # SUM
-            self.content.at[self.result_offset + offset + 1, col] = Formula(f"SUM({ref})")
+            self.content.loc[self.result_offset + offset + 1, col] = Formula(f"SUM({ref})")
             # AVG
-            self.content.at[self.result_offset + offset + 2, col] = Formula(f"AVERAGE({ref})")
+            self.content.loc[self.result_offset + offset + 2, col] = Formula(f"AVERAGE({ref})")
             # DEV
-            self.content.at[self.result_offset + offset + 3, col] = Formula(f"STDEV({ref})")
+            self.content.loc[self.result_offset + offset + 3, col] = Formula(f"STDEV({ref})")
             if col < self.summary_refs["min"]["col"]:
                 with np.errstate(invalid="ignore"):
                     # DST
-                    self.content.at[self.result_offset + offset + 4, col] = Formula(
+                    self.content.loc[self.result_offset + offset + 4, col] = Formula(
                         f"SUMPRODUCT(--({ref}-{min_ref})^2)^0.5"
                     )
                     # BEST
-                    self.content.at[self.result_offset + offset + 5, col] = Formula(
+                    self.content.loc[self.result_offset + offset + 5, col] = Formula(
                         f"SUMPRODUCT(NOT(ISBLANK({ref}))*({ref}={min_ref}))"
                     )
                     # BETTER
-                    self.content.at[self.result_offset + offset + 6, col] = Formula(
+                    self.content.loc[self.result_offset + offset + 6, col] = Formula(
                         f"SUMPRODUCT(NOT(ISBLANK({ref}))*({ref}<{med_ref}))"
                     )
                     # blank values are counted as worse/worst
                     # WORSE
-                    self.content.at[self.result_offset + offset + 7, col] = Formula(
+                    self.content.loc[self.result_offset + offset + 7, col] = Formula(
                         f"SUMPRODUCT((NOT(ISBLANK({ref}))*({ref}>{med_ref}))+ISBLANK({ref}))"
                     )
                     # WORST
-                    self.content.at[self.result_offset + offset + 8, col] = Formula(
+                    self.content.loc[self.result_offset + offset + 8, col] = Formula(
                         f"SUMPRODUCT((NOT(ISBLANK({ref}))*({ref}={max_ref}))+ISBLANK({ref}))"
                     )
 
@@ -222,18 +222,18 @@ class ResultSheet(Sheet):
         """
         # values
         # SUM
-        self.values.at[self.result_offset + 1, col] = np.nansum(values)
+        self.values.loc[self.result_offset + 1, col] = np.nansum(values)
         # AVG
-        self.values.at[self.result_offset + 2, col] = np.nanmean(values)
+        self.values.loc[self.result_offset + 2, col] = np.nanmean(values)
         # DEV
         # catch warnings caused by missing values (nan)
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore", "Degrees of freedom <= 0 for slice", RuntimeWarning)
-            self.values.at[self.result_offset + 3, col] = np.nanstd(values, ddof=1) if len(values) != 1 else np.nan
+            self.values.loc[self.result_offset + 3, col] = np.nanstd(values, ddof=1) if len(values) != 1 else np.nan
         if col < self.summary_refs["min"]["col"]:
             with np.errstate(invalid="ignore"):
                 # DST
-                self.values.at[self.result_offset + 4, col] = (
+                self.values.loc[self.result_offset + 4, col] = (
                     np.nansum(
                         (
                             values
@@ -244,19 +244,19 @@ class ResultSheet(Sheet):
                     ** 0.5
                 )
                 # BEST (values * -1, since higher better)
-                self.values.at[self.result_offset + 5, col] = -1 * np.nansum(
+                self.values.loc[self.result_offset + 5, col] = -1 * np.nansum(
                     values == np.array(self.values.loc[2 : self.result_offset - 1, self.summary_refs["min"][name][0]])
                 )
                 # BETTER (values * -1, since higher better)
-                self.values.at[self.result_offset + 6, col] = -1 * np.nansum(
+                self.values.loc[self.result_offset + 6, col] = -1 * np.nansum(
                     values < np.array(self.values.loc[2 : self.result_offset - 1, self.summary_refs["median"][name][0]])
                 )
                 # WORSE
-                self.values.at[self.result_offset + 7, col] = np.nansum(
+                self.values.loc[self.result_offset + 7, col] = np.nansum(
                     values > np.array(self.values.loc[2 : self.result_offset - 1, self.summary_refs["median"][name][0]])
                 ) + np.sum(np.isnan(values))
                 # WORST
-                self.values.at[self.result_offset + 8, col] = np.nansum(
+                self.values.loc[self.result_offset + 8, col] = np.nansum(
                     values == np.array(self.values.loc[2 : self.result_offset - 1, self.summary_refs["max"][name][0]])
                 ) + np.sum(np.isnan(values))
 

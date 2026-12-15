@@ -41,7 +41,7 @@ class InstanceSheet(ResultSheet):
         row = 2
         for benchclass in self.benchmark:
             for instance in benchclass:
-                self.content.loc[row] = instance.benchclass.name + "/" + instance.name
+                self.content.loc[row, 0] = instance.benchclass.name + "/" + instance.name
                 row += instance.values["max_runs"]
                 if self.runs is None:
                     self.runs = instance.values["max_runs"]

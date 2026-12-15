@@ -145,7 +145,7 @@ class ClassSheet(ResultSheet):
                 for row in range(2, self.result_offset):
                     op = "SUM" if name == "timeout" else "AVERAGE"
                     if isinstance(self.content.at[row, column], dict):
-                        self.values.at[row, column] = self.content.at[row, column]["value"]
+                        self.values.loc[row, column] = self.content.at[row, column]["value"]
                         self.content.at[row, column] = Formula(
                             f"{op}(Instances!{get_cell_index(column, self.content.at[row, column]['inst_start'] + 2)}:"
                             f"Instances!{get_cell_index(column, self.content.at[row, column]['inst_end'] + 2)})"

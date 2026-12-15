@@ -354,10 +354,7 @@ class TestSystemBlock(TestCase):
         block = spreadsheet.SystemBlock(None, None)
         pd.testing.assert_frame_equal(block.content, pd.DataFrame())
         block.add_cell(1, "test", "string", "val")
-        ref = pd.DataFrame()
-        ref.at[1, "test"] = "test"
-        ref.at[3, "test"] = "val"
-        ref = ref.astype(object)
+        ref = pd.DataFrame({"test": ["test", "val"]}, index=[1, 3], dtype=object)
         pd.testing.assert_frame_equal(block.content, ref, check_dtype=False)
         self.assertDictEqual(block.columns, {"test": "string"})
 
