@@ -164,6 +164,22 @@ class TestParser(TestCase):
             parse_mock.assert_called_once_with("rs.xml")
             run_mock.eval_results.assert_called_once_with(sys.stdout, 3)
 
+    def test_check(self):
+        """
+        Test check subcommand.
+        """
+        args = self.parser.parse_args(["check", "rs.xml"])
+        with mock.patch.object(entry_points, "check_runscript", return_value=True) as check:
+            args.func(args)
+            check.assert_called_once_with("rs.xml")
+
+            check.reset_mock()
+            check.return_value = False
+            with self.assertRaises(SystemExit) as exit_error:
+                args.func(args)
+            self.assertEqual(exit_error.exception.code, 1)
+            check.assert_called_once_with("rs.xml")
+
     def test_gen(self):
         """
         Test gen subcommand.
