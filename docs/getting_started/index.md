@@ -73,10 +73,10 @@ can be found in the [glossary].
     be the SUT executable or you should use `exec` if `{solver}` refers
     to a shell script.
 
-    If you cannot use `--single`, the `verify` subcommand can
-    be used to identify jobs that failed due to a `runlim error` and remove the
-    corresponding `.finished` files. The `gen` subcommand can then generate a
-    new start script, which excludes valid jobs, by using the `-e` option.
+    If you cannot use `--single`, run `btool verify <folder>` to identify errors
+    such as `runlim error`. To remove the `.finished` markers for runs with
+    errors, use `btool verify --prepare <folder>`. Then use `gen -e` to
+    generate a new start script that skips runs still marked as finished.
 
 [runlim]: https://github.com/arminbiere/runlim
 [glossary]: ../reference/glossary.md
